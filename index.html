@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANN BOOST | Kedai Rasmi TikTok</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFD700;
+            --bg: #080808;
+            --surface: rgba(20, 20, 20, 0.85);
+            --border: rgba(255, 215, 0, 0.2);
+            --text-main: #FFFFFF;
+            --text-dim: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- LATAR BELAKANG ABSTRAK ANIMASI --- */
+        .abstract-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(45deg, var(--primary), transparent);
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.08;
+            animation: float 25s infinite linear;
+        }
+
+        .shape:nth-child(1) { width: 600px; height: 600px; top: -10%; left: -10%; }
+        .shape:nth-child(2) { width: 450px; height: 450px; bottom: -5%; right: -5%; animation-direction: reverse; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(60px, 40px) rotate(180deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* --- SUSUN ATUR UTAMA --- */
+        .container { max-width: 850px; margin: 0 auto; padding: 60px 20px; }
+
+        header { text-align: center; margin-bottom: 50px; }
+        .brand { font-size: 2.8rem; font-weight: 900; letter-spacing: -2px; }
+        .brand span { color: var(--primary); }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-top: 15px;
+        }
+
+        .live-dot {
+            width: 10px; height: 10px; background: #00ff88; border-radius: 50%;
+            box-shadow: 0 0 12px #00ff88; animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+        /* --- KAD PERKHIDMATAN --- */
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); background: rgba(30, 30, 30, 0.9); }
+        .card h3 { color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; font-size: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+        .item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+        .qty { color: var(--text-dim); font-weight: 500; } 
+        .price { font-weight: 800; color: #fff; }
+
+        .notice-banner {
+            grid-column: span 2; text-align: center; padding: 18px; 
+            background: rgba(255, 215, 0, 0.05); border-radius: 15px; color: var(--primary); 
+            font-weight: 800; border: 1px dashed var(--primary); font-size: 0.9rem;
+        }
+
+        .order-btn {
+            display: inline-flex; align-items: center; gap: 12px; background: var(--primary);
+            color: #000; padding: 22px 55px; border-radius: 18px; text-decoration: none;
+            font-weight: 900; font-size: 1.2rem; margin-top: 40px; transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .order-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* --- AI CHATBOT (BAHASA MELAYU) --- */
+        #ai-toggle {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 70px; height: 70px; background: var(--primary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: #000; cursor: pointer; z-index: 1000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #ai-toggle:hover { transform: rotate(15deg) scale(1.15); }
+
+        #chat-window {
+            position: fixed; bottom: 110px; right: 30px;
+            width: 360px; height: 500px; background: #121212;
+            border: 1px solid var(--border); border-radius: 25px;
+            display: none; flex-direction: column; overflow: hidden;
+            z-index: 1000; box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+            animation: popUp 0.4s ease-out;
+        }
+
+        @keyframes popUp { from { transform: translateY(40px) scale(0.9); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+        .chat-header { background: var(--primary); color: #000; padding: 18px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+        .chat-body { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; scroll-behavior: smooth; }
+        
+        .msg { padding: 12px 16px; border-radius: 18px; max-width: 85%; line-height: 1.5; }
+        .bot { background: #222; align-self: flex-start; border-bottom-left-radius: 4px; color: #eee; }
+        .user { background: var(--primary); color: #000; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 600; }
+
+        .chat-footer { padding: 15px; border-top: 1px solid #222; display: flex; gap: 8px; background: #181818; }
+        #chat-input { flex: 1; background: #282828; border: none; padding: 12px 15px; border-radius: 12px; color: #fff; outline: none; }
+        #chat-send { background: var(--primary); border: none; width: 45px; height: 45px; border-radius: 12px; cursor: pointer; font-size: 1.1rem; }
+
+        footer { margin-top: 70px; text-align: center; color: #444; font-size: 0.8rem; letter-spacing: 2px; }
+
+        @media (max-width: 650px) { 
+            .services-grid { grid-template-columns: 1fr; } 
+            .notice-banner { grid-column: span 1; }
+            #chat-window { width: calc(100vw - 40px); right: 20px; bottom: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="abstract-container">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="brand">MANN<span>BOOST</span></div>
+            <div class="status-pill">
+                <div class="live-dot"></div>
+                WAKTU OPERASI: 12 AM - 11 PM
+            </div>
+        </header>
+
+        <div class="services-grid">
+            <div class="card">
+                <h3><i class="fas fa-users"></i> Followers</h3>
+                <div class="item"><span class="qty">100</span><span class="price">RM 3.50</span></div>
+                <div class="item"><span class="qty">300</span><span class="price">RM 6.50</span></div>
+                <div class="item"><span class="qty">500</span><span class="price">RM 9.00</span></div>
+                <div class="item"><span class="qty">1k</span><span class="price">RM 12.00</span></div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-heart"></i> Likes</h3>
+                <div class="item"><span class="qty">100</span><span class="price">RM 1.50</span></div>
+                <div class="item"><span class="qty">1k</span><span class="price">RM 2.80</span></div>
+                <div class="item"><span class="qty">5k</span><span class="price">RM 4.20</span></div>
+                <div class="item"><span class="qty">10k</span><span class="price">RM 5.00</span></div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-bookmark"></i> Saves</h3>
+                <div class="item"><span class="qty">100</span><span class="price">RM 1.00</span></div>
+                <div class="item"><span class="qty">500</span><span class="price">RM 2.80</span></div>
+                <div class="item"><span class="qty">1k</span><span class="price">RM 3.80</span></div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-paper-plane"></i> Shares</h3>
+                <div class="item"><span class="qty">100</span><span class="price">RM 2.50</span></div>
+                <div class="item"><span class="qty">500</span><span class="price">RM 3.80</span></div>
+                <div class="item"><span class="qty">1k</span><span class="price">RM 4.50</span></div>
+            </div>
+
+            <div class="notice-banner">⚠️ AKAUN MESTI PUBLIC, JANGAN SET PRIVATE!</div>
+        </div>
+
+        <center>
+            <a href="https://wa.me/60142815551?text=Salam%20Mann%20Boost!%20Saya%20nak%20order%20servis%20TikTok..." class="order-btn">
+                <i class="fab fa-whatsapp"></i> TEMPAH SEKARANG
+            </a>
+        </center>
+    </div>
+
+    <div id="ai-toggle" onclick="toggleChat()"><i class="fas fa-robot"></i></div>
+
+    <div id="chat-window">
+        <div class="chat-header">
+            <span>PEMBANTU AI MANN</span>
+            <i class="fas fa-times" onclick="toggleChat()" style="cursor:pointer"></i>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="msg bot">Hai! Saya AI MannBoost. Ada apa-apa yang saya boleh bantu tentang harga atau servis kami? 😊</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chat-input" placeholder="Tanya sesuatu...">
+            <button id="chat-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const chat = document.getElementById('chat-window');
+            chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const body = document.getElementById('chat-body');
+            const text = input.value.trim();
+            
+            if (text === "") return;
+
+            // User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'msg user';
+            userDiv.innerText = text;
+            body.appendChild(userDiv);
+
+            // AI Logic
+            const botDiv = document.createElement('div');
+            botDiv.className = 'msg bot';
+            const val = text.toLowerCase();
+
+            if (val.includes("harga") || val.includes("berapa") || val.includes("price")) {
+                botDiv.innerText = "Harga kami sangat murah! Followers serendah RM3.50, Likes RM1.50 & Saves RM1.00. Boleh tengok senarai harga pada skrin utama ya.";
+            } else if (val.includes("jam") || val.includes("buka") || val.includes("masa")) {
+                botDiv.innerText = "Kami beroperasi dari jam 12:00 pagi sehingga 11:00 malam setiap hari!";
+            } else if (val.includes("private") || val.includes("public")) {
+                botDiv.innerText = "Penting! Pastikan akaun TikTok anda adalah PUBLIC sebelum order. Jika private, servis tidak masuk.";
+            } else if (val.includes("order") || val.includes("beli") || val.includes("macam mana")) {
+                botDiv.innerText = "Senang saja! Tekan butang 'TEMPAH SEKARANG' di bawah untuk terus WhatsApp owner.";
+            } else if (val.includes("trusted") || val.includes("scam")) {
+                botDiv.innerText = "Jangan risau, kami Trusted Reseller. Dah ramai pelanggan yang berpuas hati!";
+            } else {
+                botDiv.innerText = "Maaf, saya tak pasti tentang itu. Tapi anda boleh terus tanya owner di WhatsApp untuk respon pantas!";
+            }
+
+            setTimeout(() => {
+                body.appendChild(botDiv);
+                body.scrollTop = body.scrollHeight;
+            }, 600);
+
+            input.value = "";
+            body.scrollTop = body.scrollHeight;
+        }
+
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
